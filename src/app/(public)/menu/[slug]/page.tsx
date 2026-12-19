@@ -19,7 +19,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { data: dish } = await getDish(slug);
+  let dish: Awaited<ReturnType<typeof getDish>>["data"] = null;
+  try {
+    dish = (await getDish(slug)).data;
+  } catch {
+    return { title: "Dish", alternates: { canonical: `/menu/${slug}` } };
+  }
   if (!dish) return { title: "Dish not found", robots: { index: false, follow: false } };
   return {
     title: dish.name,
@@ -38,19 +43,32 @@ export async function generateMetadata({
   };
 }
 
+export const revalidate = 60;
+
 export default async function DishPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [{ data: dish, isSample }, dishesRes] = await Promise.all([getDish(slug), getDishes()]);
+  let dish: Awaited<ReturnType<typeof getDish>>["data"];
+  let isSample = false;
+  let dishesData: Awaited<ReturnType<typeof getDishes>>["data"] = [];
+  try {
+    const [dishRes, dishesRes] = await Promise.all([getDish(slug), getDishes()]);
+    dish = dishRes.data;
+    isSample = dishRes.isSample;
+    dishesData = dishesRes.data;
+  } catch {
+    const { ApiUnavailable } = await import("@/components/shared/api-unavailable");
+    return <ApiUnavailable heading="Dish details are temporarily unavailable." />;
+  }
   if (!dish) notFound();
 
   const categoryLabel =
     CATEGORIES.find((c) => c.id === dish.category)?.label ?? dish.category;
 
-  const related = dishesRes.data
+  const related = dishesData
     .filter((d) => d.slug !== dish.slug)
     .sort((a, b) => {
       const sameCat = Number(b.category === dish.category) - Number(a.category === dish.category);
@@ -79,7 +97,7 @@ export default async function DishPage({
           <ChevronRight className="size-4" aria-hidden />
           <span aria-current="page" className="font-medium text-ink">{dish.name}</span>
         </span>
-        {(isSample || dishesRes.isSample) && <SampleBadge className="ml-2" />}
+        {isSample && <SampleBadge className="ml-2" />}
       </nav>
 
       <h1 className="sr-only">{dish.name}</h1>

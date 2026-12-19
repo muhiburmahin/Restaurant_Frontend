@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/features/legal/legal-page";
 import { getLegalContent, getRestaurantProfile } from "@/features/public-content/server";
+import { RESTAURANT } from "@/lib/constants/restaurant";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
@@ -10,10 +13,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function TermsPage() {
-  const [{ data: backendLegal }, { data: restaurant }] = await Promise.all([
+  const [legalRes, profileRes] = await Promise.allSettled([
     getLegalContent("terms"),
     getRestaurantProfile(),
   ]);
+  const backendLegal = legalRes.status === "fulfilled" ? legalRes.value.data : null;
+  const restaurant = profileRes.status === "fulfilled" ? profileRes.value.data : RESTAURANT;
   return (
     <LegalPage
       slotKey="terms"

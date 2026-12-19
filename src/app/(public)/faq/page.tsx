@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { ApiUnavailable } from "@/components/shared/api-unavailable";
 import { pageMetadata } from "@/lib/seo";
 import { countLabel, money } from "@/lib/format";
 import { ButtonLink } from "@/components/ui/button";
 import { FaqExplorer } from "@/features/faq/faq-explorer";
 import { PageHero } from "@/features/public-content/shared";
 import { getFaqs, getRestaurantProfile } from "@/features/public-content/server";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "FAQ",
@@ -13,10 +16,29 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function FaqPage() {
-  const [{ data: faqs, isSample }, { data: restaurant }] = await Promise.all([
-    getFaqs(),
-    getRestaurantProfile(),
-  ]);
+  let faqs: Awaited<ReturnType<typeof getFaqs>>["data"] | null = null;
+  let isSample = false;
+  let restaurant: Awaited<ReturnType<typeof getRestaurantProfile>>["data"] | null = null;
+  try {
+    const [faqRes, restRes] = await Promise.all([
+      getFaqs(),
+      getRestaurantProfile(),
+    ]);
+    faqs = faqRes.data;
+    isSample = faqRes.isSample;
+    restaurant = restRes.data;
+  } catch {
+    faqs = null;
+  }
+  if (!faqs || !restaurant) {
+    return (
+      <>
+        <PageHero eyebrow="FAQ" title="Good questions, straight answers"
+          line="Deposits, cancellations, gift cards, parking and loyalty points at Ember & Oak." />
+        <ApiUnavailable heading="FAQ items are temporarily unavailable." />
+      </>
+    );
+  }
   return (
     <>
       <PageHero eyebrow="FAQ" title="Good questions, straight answers"

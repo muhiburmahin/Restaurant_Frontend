@@ -109,8 +109,11 @@ describe("loading + error coverage", () => {
     }
   });
 
-  it("public layout uses force-dynamic so builds do not fail when API is unreachable, and client chrome has no console.warn", () => {
-    expect(read("src/app/(public)/layout.tsx")).toContain('export const dynamic = "force-dynamic"');
+  it("public pages use ISR/graceful API-down fallback instead of force-dynamic layout, and client chrome has no console.warn", () => {
+    expect(read("src/app/(public)/layout.tsx")).not.toContain('force-dynamic');
+    expect(read("src/app/(public)/privacy/page.tsx")).toContain("export const revalidate = 300");
+    expect(read("src/app/(public)/terms/page.tsx")).toContain("export const revalidate = 300");
+    expect(read("src/app/(public)/page.tsx")).toContain("export const revalidate = 60");
     expect(read("src/features/public-content/client.ts")).not.toContain("console.warn");
   });
 });

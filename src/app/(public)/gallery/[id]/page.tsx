@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { ApiUnavailable } from "@/components/shared/api-unavailable";
 import { Lightbox } from "@/features/gallery/lightbox";
 import { getGallery } from "@/lib/api";
 import { GALLERY } from "@/lib/sample/gallery";
+
+export const revalidate = 60;
 
 export function generateStaticParams(): { id: string }[] {
   return GALLERY.map((img) => ({ id: img.id }));
@@ -24,7 +27,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function GalleryPhotoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { data: images } = await getGallery();
+  let images: Awaited<ReturnType<typeof getGallery>>["data"];
+  try {
+    images = (await getGallery()).data;
+  } catch {
+    return <ApiUnavailable heading="Gallery photo is temporarily unavailable." />;
+  }
   const image = images.find((i) => i.id === id);
   if (!image) notFound();
   return (

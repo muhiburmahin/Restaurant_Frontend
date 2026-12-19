@@ -4,10 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, Card, SampleBadge, SectionHeading, Stars } from "@/components/ui/misc";
+import { ApiUnavailable } from "@/components/shared/api-unavailable";
 import { PageHero } from "@/features/public-content/shared";
 import { getRestaurantProfile, getStoryContent } from "@/features/public-content/server";
 import { getReviews } from "@/lib/api/server";
 import { countLabel, ratingSummary } from "@/lib/format";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Story",
@@ -39,8 +42,33 @@ const TEAM_ROLES = [
 ];
 
 export default async function StoryPage() {
-  const [{ data: story }, { data: restaurant }, { data: reviews, isSample: reviewsSample }] =
-    await Promise.all([getStoryContent(), getRestaurantProfile(), getReviews()]);
+  let storyData: Awaited<ReturnType<typeof getStoryContent>>["data"] = null;
+  let restaurant: Awaited<ReturnType<typeof getRestaurantProfile>>["data"];
+  let reviews: Awaited<ReturnType<typeof getReviews>>["data"] = [];
+  let reviewsSample = false;
+  try {
+    const [storyRes, restRes, revRes] = await Promise.all([
+      getStoryContent(),
+      getRestaurantProfile(),
+      getReviews(),
+    ]);
+    storyData = storyRes.data;
+    restaurant = restRes.data;
+    reviews = revRes.data;
+    reviewsSample = revRes.isSample;
+  } catch {
+    return (
+      <>
+        <PageHero
+          eyebrow="Our story"
+          title="Cooked over oak, poured with patience."
+          line="Ember & Oak is a wood-fired restaurant built around one hearth."
+        />
+        <ApiUnavailable heading="Our story details are temporarily unavailable." />
+      </>
+    );
+  }
+  const story = storyData;
   const pinned = reviews.filter((r) => r.pinned && r.status === "published").slice(0, 3);
   // Backend story wins section-by-section when it has real content;
   // empty/sample-seed sections keep the labelled sample UI below.

@@ -2,6 +2,7 @@ import { ArrowRight, BadgeCheck, Clock, Gift, MapPin, Phone, Users } from "lucid
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ApiUnavailable } from "@/components/shared/api-unavailable";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, SampleBadge, SectionHeading, Stars } from "@/components/ui/misc";
 import { HeroStatus } from "@/features/home/hero-status";
@@ -28,10 +29,41 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 60;
+
 export default async function HomePage() {
-  const [dishesRes, reviewsRes, suitesRes, galleryRes] = await Promise.all([
-    getDishes(), getReviews(), getSuites(), getGallery(),
-  ]);
+  let dishesRes: Awaited<ReturnType<typeof getDishes>>;
+  let reviewsRes: Awaited<ReturnType<typeof getReviews>>;
+  let suitesRes: Awaited<ReturnType<typeof getSuites>>;
+  let galleryRes: Awaited<ReturnType<typeof getGallery>>;
+  try {
+    [dishesRes, reviewsRes, suitesRes, galleryRes] = await Promise.all([
+      getDishes(), getReviews(), getSuites(), getGallery(),
+    ]);
+  } catch {
+    return (
+      <>
+        <section className="on-dark relative flex min-h-[520px] items-end overflow-hidden bg-secondary sm:min-h-[600px]">
+          <Image
+            src="/images/hero-banner-desktop.webp"
+            alt="Chef grilling over open flame at the Ember & Oak hearth"
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover opacity-55"
+          />
+          <div className="container-x relative z-10 py-14 text-on-dark">
+            <p className="eyebrow">Ember &amp; Oak · Wood-Fired Kitchen</p>
+            <h1 className="mt-2 max-w-2xl font-display text-4xl font-semibold leading-tight sm:text-5xl">
+              Wood-fired cooking, poured with patience.
+            </h1>
+          </div>
+        </section>
+        <ApiUnavailable heading="Live restaurant data is temporarily unavailable." />
+      </>
+    );
+  }
 
   const badgeRank = (badges: string[]) =>
     badges.includes("Signature") ? 0 : badges.includes("Chef's pick") ? 1 : 2;

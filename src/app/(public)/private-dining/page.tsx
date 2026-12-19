@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { ApiUnavailable } from "@/components/shared/api-unavailable";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { PrivateDining } from "@/features/private-dining/private-dining";
 import { getSuites } from "@/lib/api";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "Private Dining",
@@ -11,7 +14,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function PrivateDiningPage() {
-  const { data: suites } = await getSuites();
+  let suites: Awaited<ReturnType<typeof getSuites>>["data"] | null = null;
+  try {
+    suites = (await getSuites()).data;
+  } catch {
+    suites = null;
+  }
   return (
     <>
       <section className="on-dark relative bg-secondary text-on-dark">
@@ -28,7 +36,11 @@ export default async function PrivateDiningPage() {
           </p>
         </div>
       </section>
-      <PrivateDining suites={suites} />
+      {suites ? (
+        <PrivateDining suites={suites} />
+      ) : (
+        <ApiUnavailable heading="Private dining suites are temporarily unavailable." />
+      )}
     </>
   );
 }

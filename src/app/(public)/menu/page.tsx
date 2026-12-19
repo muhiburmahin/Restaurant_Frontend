@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ApiUnavailable } from "@/components/shared/api-unavailable";
 import { pageMetadata } from "@/lib/seo";
 import { QueryProvider } from "@/components/shared/query-provider";
 import { SampleBadge } from "@/components/ui/misc";
@@ -18,7 +19,29 @@ export default async function MenuPage({
 }) {
   const params = await searchParams;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-  const [dishesRes, categoriesRes] = await Promise.all([getDishes(), getCategories()]);
+  let dishesRes: Awaited<ReturnType<typeof getDishes>> | null = null;
+  let categoriesRes: Awaited<ReturnType<typeof getCategories>> | null = null;
+  try {
+    [dishesRes, categoriesRes] = await Promise.all([getDishes(), getCategories()]);
+  } catch {
+    return (
+      <>
+        <section className="on-dark bg-secondary py-14 text-on-dark sm:py-16">
+          <div className="container-x">
+            <p className="eyebrow">Menu</p>
+            <h1 className="mt-2 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+              From the hearth
+            </h1>
+            <p className="mt-3 max-w-2xl text-lg text-on-dark/80">
+              Everything below touches oak fire. Order direct for pickup or delivery — 0%
+              marketplace commission, so the kitchen keeps what you pay.
+            </p>
+          </div>
+        </section>
+        <ApiUnavailable heading="The live menu is temporarily unavailable." />
+      </>
+    );
+  }
   const isSample = dishesRes.isSample || categoriesRes.isSample;
 
   return (
