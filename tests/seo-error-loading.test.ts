@@ -108,4 +108,9 @@ describe("loading + error coverage", () => {
       expect(html).not.toContain("secret backend detail");
     }
   });
+
+  it("public layout uses force-dynamic so builds do not fail when API is unreachable, and client chrome has no console.warn", () => {
+    expect(read("src/app/(public)/layout.tsx")).toContain('export const dynamic = "force-dynamic"');
+    expect(read("src/features/public-content/client.ts")).not.toContain("console.warn");
+  });
 });

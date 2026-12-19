@@ -59,7 +59,6 @@ export function usePublicRestaurant(
         if (live) setState({ restaurant, isSample: false, error: null });
       })
       .catch((error: unknown) => {
-        console.warn("Restaurant profile fetch failed; showing sample constants.", error);
         if (live) {
           setState({
             restaurant: RESTAURANT, isSample: true,
@@ -152,8 +151,7 @@ export function useSiteThemeSync(): void {
           attributeFilter: ["data-theme"],
         });
       })
-      .catch((error: unknown) => {
-        console.warn("Site theme fetch failed; keeping the local theme.", error);
+      .catch(() => {
         document.documentElement.dataset.siteTheme = "error";
       });
     return () => {
