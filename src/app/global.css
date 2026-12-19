@@ -165,6 +165,55 @@ body {
   .on-dark .auth-card .field-hint, .on-dark .auth-card .field-optional { color: var(--color-ink); }
 }
 
+/* Phase 7: GPU-accelerated subtle restaurant motion system */
+@keyframes eo-fade-up {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes eo-hero-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+@keyframes eo-page-enter {
+  from { opacity: 0.92; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.eo-page-enter {
+  animation: eo-page-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.eo-fade-up {
+  animation: eo-fade-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.eo-delay-1 { animation-delay: 80ms; }
+.eo-delay-2 { animation-delay: 160ms; }
+.eo-delay-3 { animation-delay: 240ms; }
+@media (min-width: 768px) {
+  .eo-hero-zoom {
+    animation: eo-hero-zoom 18s ease-out forwards;
+    will-change: transform;
+  }
+}
+.eo-reveal {
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eo-reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+.eo-reveal[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.eo-card {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+.eo-card:hover,
+.eo-card:focus-within {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: var(--shadow-card-hover);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -172,7 +221,8 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .skeleton { animation: none; }
+  .skeleton, .eo-hero-zoom, .eo-fade-up, .eo-page-enter { animation: none !important; transform: none !important; }
+  .eo-reveal[data-reveal="hidden"] { opacity: 1; transform: none; }
 }
 
 /* Dark mode: token values are applied per-preset by the theme provider /

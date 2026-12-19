@@ -38,12 +38,12 @@ export function DishCard({ dish, headingLevel = 3, eager = false }: {
     ...(dish.imageUrl ? [] : ["Photo with the client shoot"]),
   ].join(" — ");
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-line bg-background shadow-sm transition-shadow hover:shadow-card-hover">
+    <article className="eo-card group flex flex-col overflow-hidden rounded-lg border border-line bg-background shadow-sm">
       <Link href={`/menu/${dish.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface" aria-label={linkLabel}>
         {dish.imageUrl ? (
           <Image src={dish.imageUrl} alt={dish.imageAlt} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 400px"
             {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03] group-focus-within:scale-[1.03]" />
         ) : (
           <span className="flex h-full flex-col items-center justify-center gap-2 text-ink-muted">
             <Image src="/logo/ember-flame.svg" alt="" width={40} height={40} className="opacity-60" />

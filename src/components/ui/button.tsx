@@ -12,9 +12,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-on-primary hover:bg-primary-hover hover:-translate-y-px hover:shadow-card-hover active:translate-y-0",
-        secondary: "border-[1.5px] border-secondary bg-transparent text-ink hover:bg-secondary hover:text-on-dark",
-        secondaryDark: "border-[1.5px] border-on-dark/70 bg-transparent text-on-dark hover:bg-on-dark hover:text-secondary",
+        primary: "bg-primary text-on-primary hover:bg-primary-hover hover:-translate-y-px hover:shadow-card-hover active:translate-y-0 active:scale-[0.98]",
+        secondary: "border-[1.5px] border-secondary bg-transparent text-ink hover:bg-secondary hover:text-on-dark active:scale-[0.98]",
+        secondaryDark: "border-[1.5px] border-on-dark/70 bg-transparent text-on-dark hover:bg-on-dark hover:text-secondary active:scale-[0.98]",
         ghost: "text-gold-text underline-offset-4 hover:underline",
         ghostDark: "text-primary-on-dark underline-offset-4 hover:underline",
         destructive: "bg-error text-on-status hover:brightness-110",

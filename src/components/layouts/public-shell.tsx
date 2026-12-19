@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CartDrawerLazy } from "@/features/cart/cart-drawer-lazy";
 import { Footer } from "@/components/shared/footer";
+import { BackToTop } from "@/components/shared/motion";
 import { Navbar } from "@/components/shared/navbar";
 import { StickyBar } from "@/components/shared/sticky-bar";
 export function PublicShell({ children }: { children: ReactNode }) {
@@ -10,9 +11,10 @@ export function PublicShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <Navbar />
-      <main id="main" tabIndex={-1} className="pb-16 outline-none focus-visible:shadow-none sm:pb-0">{children}</main>
+      <main id="main" tabIndex={-1} className="eo-page-enter pb-16 outline-none focus-visible:shadow-none sm:pb-0">{children}</main>
       <Footer />
       <StickyBar />
+      <BackToTop />
       <CartDrawerLazy />
     </>
   );

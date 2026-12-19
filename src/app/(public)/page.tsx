@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ApiUnavailable } from "@/components/shared/api-unavailable";
+import { ScrollReveal } from "@/components/shared/motion";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, SampleBadge, SectionHeading, Stars } from "@/components/ui/misc";
 import { HeroStatus } from "@/features/home/hero-status";
@@ -95,19 +96,19 @@ export default async function HomePage() {
           preload
           fetchPriority="high"
           sizes="100vw"
-          className="object-cover"
+          className="eo-hero-zoom object-cover"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/55 to-secondary/25" />
         <div className="container-x relative pb-24 pt-40 sm:pb-28">
-          <p className="eyebrow">Ember &amp; Oak · {RESTAURANT.address}</p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold leading-[1.08] text-on-dark sm:text-6xl">
+          <p className="eyebrow eo-fade-up">Ember &amp; Oak · {RESTAURANT.address}</p>
+          <h1 className="eo-fade-up eo-delay-1 mt-3 max-w-3xl font-display text-4xl font-semibold leading-[1.08] text-on-dark sm:text-6xl">
             Wood-fired cooking, poured with patience.
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-on-dark/85">
+          <p className="eo-fade-up eo-delay-2 mt-4 max-w-xl text-lg text-on-dark/85">
             Everything touches oak fire before it touches your table. Book direct, order direct —
             no marketplace taking a cut of your dinner.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="eo-fade-up eo-delay-3 mt-7 flex flex-wrap items-center gap-3">
             <ButtonLink href="/reservations" size="lg">Reserve a table</ButtonLink>
             <ButtonLink href="/menu" size="lg" variant="secondaryDark">View menu</ButtonLink>
             <ButtonLink href="/private-dining" size="lg" variant="ghostDark">
@@ -145,8 +146,10 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {signatureDishes.map((dish) => (
-            <DishCard key={dish.id} dish={dish} />
+          {signatureDishes.map((dish, idx) => (
+            <ScrollReveal key={dish.id} delayMs={idx * 75}>
+              <DishCard dish={dish} />
+            </ScrollReveal>
           ))}
         </div>
       </section>
