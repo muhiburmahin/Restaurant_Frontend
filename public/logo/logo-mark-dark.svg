@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Ember and Oak mark dark"><title>Ember and Oak mark dark</title><g transform="translate(0.0,0.0) scale(1.0)">
+<circle cx="60" cy="60" r="56" fill="none" stroke="#14100B" stroke-width="2.5"/>
+<circle cx="60" cy="60" r="49" fill="none" stroke="#14100B" stroke-width="1" opacity=".65"/>
+<path fill="#14100B" fill-rule="evenodd" d="M60 20 C70 36 82 46 82 64 a22 22 0 1 1 -44 0 C38 46 50 36 60 20 Z M60 48 C65 56 69 60 69 67 a9 9 0 1 1 -18 0 C51 60 55 56 60 48 Z"/>
+<path d="M34 92 C42 84 50 82 58 86 C52 93 43 95 34 92 Z" fill="#14100B"/>
+<path d="M86 92 C78 84 70 82 62 86 C68 93 77 95 86 92 Z" fill="#14100B"/>
+<circle cx="60" cy="98" r="2.4" fill="#14100B"/><circle cx="48" cy="101" r="1.7" fill="#14100B"/><circle cx="72" cy="101" r="1.7" fill="#14100B"/>
+</g></svg>

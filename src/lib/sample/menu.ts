@@ -1,0 +1,27 @@
+/** Canonical sample dataset from the design handover. Demo only — always labelled "Sample data" in UI.
+ * Split per domain (batch 37) so client components ship only the collection they use;
+ * import directly from this module, never via a barrel. */
+import type { Category, Dish } from "../types";
+
+export const CATEGORIES: Category[] = [
+  { id: "starters", label: "Starters", dishCount: 3 },
+  { id: "mains", label: "Mains", dishCount: 4 },
+  { id: "sides", label: "Sides", dishCount: 2 },
+  { id: "desserts", label: "Desserts", dishCount: 2 },
+  { id: "drinks", label: "Drinks", dishCount: 1 },
+];
+
+export const DISHES: Dish[] = [
+  { id: "d1", slug: "ember-steak", name: "Ember Steak", description: "Dry-aged cut finished over oak embers, smoked marrow butter, charred scallion.", price: 46, imageUrl: "/images/dish-ember-steak.webp", imageAlt: "Ember steak on a dark plate with microgreens", category: "mains", dietary: ["gluten-free"], allergens: ["dairy"], badges: ["Signature"], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 15.5, prepMinutes: 25 },
+  { id: "d2", slug: "cedar-salmon", name: "Cedar Salmon", description: "Cedar-plank salmon, fennel pollen, brown butter, pickled shallot.", price: 34, imageUrl: "/images/dish-cedar-salmon.webp", imageAlt: "Cedar salmon with herbs on a ceramic plate", category: "mains", dietary: ["gluten-free"], allergens: ["fish", "dairy"], badges: ["Signature"], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 11.2, prepMinutes: 18 },
+  { id: "d3", slug: "charred-leeks", name: "Charred Leeks, Romesco", description: "Ember-charred leeks, almond romesco, salsa verde, grilled bread.", price: 16, imageUrl: "/images/dish-charred-leeks.webp", imageAlt: "Charred greens with lemon on a dark plate", category: "starters", dietary: ["vegan"], allergens: ["nuts", "gluten"], badges: [], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 4.1, prepMinutes: 12 },
+  { id: "d4", slug: "mushroom-risotto", name: "Wild Mushroom Risotto", description: "Carnaroli rice, roasted mushrooms, aged parmesan, thyme oil.", price: 27, imageUrl: "/images/dish-mushroom-risotto.webp", imageAlt: "Mushroom risotto on a grey plate", category: "mains", dietary: ["vegetarian"], allergens: ["dairy"], badges: [], isSoldOut: false, orderableFor: ["pickup"], costPrice: 7.8, prepMinutes: 22 },
+  { id: "d5", slug: "short-rib", name: "12-Hour Short Rib", description: "Slow-braised short rib, parsnip purée, gremolata, natural jus.", price: 39, imageUrl: "/images/dish-short-rib.webp", imageAlt: "Braised short rib with vegetables in sauce", category: "mains", dietary: ["gluten-free"], allergens: [], badges: ["Chef's pick"], isSoldOut: true, orderableFor: ["pickup", "delivery"], costPrice: 12.4, prepMinutes: 20 },
+  { id: "d6", slug: "burnt-honey-tart", name: "Burnt Honey Tart", description: "Burnt honey custard, fig, bee pollen, torched meringue.", price: 14, imageUrl: "/images/dish-burnt-honey-tart.webp", imageAlt: "Burnt honey fig tart with powdered sugar", category: "desserts", dietary: ["vegetarian"], allergens: ["gluten", "egg", "dairy"], badges: ["Signature"], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 3.6, prepMinutes: 8 },
+  { id: "d7", slug: "hearth-flatbread", name: "Hearth Flatbread", description: "Blistered flatbread, whipped ricotta, hot honey, thyme. Photo coming with the client shoot.", price: 13, imageUrl: null, imageAlt: "", category: "starters", dietary: ["vegetarian"], allergens: ["gluten", "dairy"], badges: [], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 3.2, prepMinutes: 10 },
+  { id: "d8", slug: "crudo-of-the-day", name: "Crudo of the Day", description: "Market fish, citrus, olive oil, sea salt. Ask your server for today's catch.", price: 19, imageUrl: null, imageAlt: "", category: "starters", dietary: ["gluten-free"], allergens: ["fish"], badges: [], isSoldOut: false, orderableFor: ["pickup"], costPrice: 6.9, prepMinutes: 10 },
+  { id: "d9", slug: "ember-potatoes", name: "Ember Potatoes", description: "Crushed potatoes crisped in the hearth, rosemary salt, aioli.", price: 11, imageUrl: null, imageAlt: "", category: "sides", dietary: ["vegetarian"], allergens: ["egg"], badges: [], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 2.4, prepMinutes: 12 },
+  { id: "d10", slug: "grilled-greens", name: "Grilled Greens, Lemon", description: "Seasonal greens over coals, lemon, chilli, toasted seeds.", price: 10, imageUrl: null, imageAlt: "", category: "sides", dietary: ["vegan", "gluten-free"], allergens: [], badges: [], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 2.1, prepMinutes: 8 },
+  { id: "d11", slug: "oak-smoked-ice-cream", name: "Oak-Smoked Ice Cream", description: "Smoked cream, caramelised whey, cocoa nib tuile.", price: 12, imageUrl: null, imageAlt: "", category: "desserts", dietary: ["vegetarian"], allergens: ["dairy", "egg"], badges: [], isSoldOut: false, orderableFor: ["pickup"], costPrice: 2.9, prepMinutes: 6 },
+  { id: "d12", slug: "hearth-spritz", name: "Hearth Spritz (0%)", description: "Smoked citrus, verjus, soda, rosemary. Zero proof, all ceremony.", price: 9, imageUrl: null, imageAlt: "", category: "drinks", dietary: ["vegan", "gluten-free"], allergens: [], badges: [], isSoldOut: false, orderableFor: ["pickup", "delivery"], costPrice: 1.8, prepMinutes: 5 },
+];

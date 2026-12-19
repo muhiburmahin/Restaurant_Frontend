@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c9a24b;
+  --color-primary-hover: #a9863a;
+  --color-primary-on-dark: #c9a24b;
+  --color-gold-text: #7a5a1e;
+  --color-secondary: #14100b;
+  --color-secondary-soft: #2a2118;
+  --color-background: #f5eedd;
+  --color-surface: #efe3c8;
+  --color-surface-dark: #2a2118;
+  --color-ink: #14100b;
+  --color-ink-muted: #5c4a33;
+  --color-on-dark: #f5eedd;
+  --color-on-primary: #14100b;
+  --color-on-status: #ffffff;
+  --color-line: #d8c9a3;
+  --color-line-dark: #4a3b28;
+  --color-success: #2f6b3e;
+  --color-warning: #7d470c;
+  --color-error: #9e3524;
+  --color-error-on-dark: #f0937e;
+  --color-info: #3a5a78;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-input: 10px;
+  --shadow-sm: 0 1px 2px rgba(20, 16, 11, 0.08);
+  --shadow-md: 0 8px 24px rgba(20, 16, 11, 0.12);
+  --shadow-lg: 0 20px 48px rgba(20, 16, 11, 0.18);
+  --shadow-card-hover: 0 12px 32px rgba(20, 16, 11, 0.16);
+  --breakpoint-nav: 1100px;
+}
+
+html { scroll-behavior: smooth; color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+/* Native checkboxes/radios take the preset accent in both modes. */
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-gold-text); }
+body {
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+::selection { background: var(--color-primary); color: var(--color-on-primary); }
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-gold-text);
+}
+.on-dark :focus-visible {
+  box-shadow: 0 0 0 2px var(--color-secondary), 0 0 0 4px var(--color-primary-on-dark);
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+.container-wide { max-width: 1320px; }
+@media (min-width: 640px) { .container-x { padding-inline: 32px; } }
+@media (min-width: 1024px) { .container-x { padding-inline: 40px; } }
+
+.eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--color-gold-text);
+}
+.on-dark .eyebrow { color: var(--color-primary-on-dark); text-shadow: 0 1px 10px rgb(0 0 0 / 0.55); }
+/* Auth card sits on the dark page but is itself a light surface in light
+   mode — its eyebrow/focus ring take the on-light treatment, not on-dark
+   (midnight light eyebrow was silver-on-white, near invisible). */
+.on-dark .auth-card .eyebrow { color: var(--color-gold-text); text-shadow: none; }
+.on-dark .auth-card :focus-visible {
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-gold-text);
+}
+/* Field error text inside an always-dark band (newsletter) must not take
+   the light-mode error colour — 2.7:1 on charcoal. Auth card is a light
+   surface inside .on-dark, so it keeps the regular error colour. */
+.on-dark .field-error, .on-dark .field-required { color: var(--color-error-on-dark); }
+.on-dark .auth-card .field-error, .on-dark .auth-card .field-required { color: var(--color-error); }
+/* Same for hint/(Optional) muted text: light-mode ink-muted is 2.24:1 on
+   the always-dark corporate gift-card band. Auth card keeps ink-muted. */
+.on-dark .field-hint, .on-dark .field-optional {
+  color: color-mix(in srgb, var(--color-on-dark) 75%, transparent);
+}
+.on-dark .auth-card .field-hint, .on-dark .auth-card .field-optional { color: var(--color-ink-muted); }
+/* Info-blue sample badge fails contrast on charcoal (Lighthouse 2.48:1);
+   inside any .on-dark section it takes the on-dark treatment instead. */
+.on-dark .sample-badge {
+  color: var(--color-on-dark);
+  background: rgb(245 238 221 / 0.15);
+  border-color: rgb(245 238 221 / 0.5);
+}
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skeleton {
+  background: linear-gradient(100deg, #efe3c8 40%, #f5eedd 50%, #efe3c8 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--radius-md);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+.animate-slide-in { animation: slide-in 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Forced-colors (Windows High Contrast) strips box-shadow, which is
+   the only focus indicator above — restore a real outline there or
+   keyboard focus is invisible (QA batch 28). */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  /* QA batch 48: forced-colors also strips author backgrounds, so any
+     state shown by background colour alone disappears. Selected
+     chips/tabs/slots/radios (aria-pressed/checked/selected) get a
+     Highlight outline; progress bars keep a visible track + fill;
+     skeletons keep an outline so loading regions stay perceptible.
+     Normal-mode visuals are untouched. */
+  [aria-pressed="true"],
+  [aria-checked="true"],
+  [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  [role="progressbar"] {
+    border: 1px solid CanvasText;
+  }
+  [role="progressbar"] > div {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .skeleton {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* QA batch 52: prefers-contrast: more was unhandled — muted text
+   (448 uses incl. placeholders/hints), hairline borders and the 2px
+   focus ring stayed at default strength for users who explicitly ask
+   the OS for more contrast. Preset tokens are inline on <html>, so
+   token overrides need !important; normal-mode visuals untouched. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-ink-muted: var(--color-ink) !important;
+    --color-line: color-mix(in srgb, var(--color-ink) 55%, transparent) !important;
+    --color-line-dark: color-mix(in srgb, var(--color-on-dark) 65%, transparent) !important;
+  }
+  :focus-visible {
+    box-shadow: 0 0 0 3px var(--color-background), 0 0 0 6px var(--color-gold-text);
+  }
+  .on-dark :focus-visible, html[data-theme="dark"] :focus-visible {
+    box-shadow: 0 0 0 3px var(--color-secondary), 0 0 0 6px var(--color-primary-on-dark);
+  }
+  .on-dark .field-hint, .on-dark .field-optional { color: var(--color-on-dark); }
+  .on-dark .auth-card .field-hint, .on-dark .auth-card .field-optional { color: var(--color-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skeleton { animation: none; }
+}
+
+/* Dark mode: token values are applied per-preset by the theme provider /
+   no-flash script; these cover hard-coded surfaces. */
+html[data-theme="dark"] .skeleton {
+  background: linear-gradient(100deg, #2a2118 40%, #3a2d1e 50%, #2a2118 60%);
+  background-size: 200% 100%;
+}
+html[data-theme="dark"] :focus-visible {
+  box-shadow: 0 0 0 2px var(--color-secondary), 0 0 0 4px var(--color-primary-on-dark);
+}
+
+/* Search fields render their own clear button where needed; hide the
+   native WebKit cancel so two X icons never sit side by side (QA 17). */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Print (QA batch 30): there was no print stylesheet at all, so the
+   reports "Print view" and gift-card "Print at home" printed the sticky
+   navbar, the 1100px+ dark footer, the dashboard sidebar, buttons and
+   full-bleed charcoal bands — and with a browser's default
+   backgrounds-off setting, cream on-dark text would land invisible on
+   white paper. Print therefore forces light tokens, drops chrome and
+   interactive controls, unclips horizontal scrollers and keeps cards/
+   rows whole across page breaks. Screen design is untouched. The
+   gift-card preview figure restores the dark tokens locally so the
+   printable card still looks like the card. */
+@media print {
+  @page { margin: 12mm; }
+  :root {
+    --color-background: #ffffff !important;
+    --color-surface: #ffffff !important;
+    --color-surface-dark: #ffffff !important;
+    --color-secondary: #ffffff !important;
+    --color-secondary-soft: #f3ead2 !important;
+    --color-ink: #14100b !important;
+    --color-ink-muted: #4a3b28 !important;
+    --color-on-dark: #14100b !important;
+    --color-line: #c9b98f !important;
+    --color-line-dark: #c9b98f !important;
+    --color-gold-text: #6b4e16 !important;
+    --color-primary-on-dark: #6b4e16 !important;
+    --color-error-on-dark: #9e3524 !important;
+  }
+  html { color-scheme: light; }
+  body { background: #ffffff; color: #14100b; overflow-x: visible; }
+  /* Chrome + overlays: navbar, footer, dashboard sidebar, dialogs,
+     cart drawer, toasts, sticky bar, unsaved-changes bar (every fixed
+     element in the app is chrome or an overlay). The order-summary and
+     waitlist asides are content and stay. */
+  header, footer,
+  aside[aria-label="Dashboard sidebar"],
+  [role="dialog"],
+  [class~="fixed"],
+  div[class~="sticky"] { display: none !important; }
+  /* Interactive controls do not belong on paper; entered values in
+     text/select fields stay visible. */
+  button, input[type="search"] { display: none !important; }
+  main { padding-bottom: 0 !important; }
+  a { color: inherit; text-decoration: none; }
+  /* Horizontal scrollers (tables, filter rows) clip on paper. */
+  [class*="overflow-x-auto"] { overflow: visible !important; }
+  table { width: 100%; }
+  thead { display: table-header-group; }
+  article, figure, tr { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  /* The printable gift card keeps its designed dark/photo look. */
+  figure .on-dark {
+    --color-secondary: #14100b !important;
+    --color-on-dark: #f5eedd;
+    --color-primary-on-dark: #c9a24b;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
