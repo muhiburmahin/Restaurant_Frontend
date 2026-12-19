@@ -28,10 +28,29 @@ Playfair Display + Inter).
 
 ## Production build
 
-```
+```bash
+# 1. Configure environment (set NEXT_PUBLIC_API_BASE_URL, NEXT_PUBLIC_SITE_URL)
+cp .env.example .env
+
+# 2. Install, build, and start
+npm ci
 npm run build
 npm run start
 ```
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+npm ci
+npm run build
+npm run start
+```
+
+Required production environment variables:
+- `NEXT_PUBLIC_API_BASE_URL` — Public HTTPS URL of the NestJS backend (e.g. `https://api.example.com`)
+- `NEXT_PUBLIC_SITE_URL` — Public HTTPS URL of this frontend (e.g. `https://example.com`)
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` — Optional Stripe publishable key (`pk_live_...`, never a secret key)
 
 ## Checks
 

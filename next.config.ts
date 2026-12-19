@@ -1,6 +1,22 @@
 import type { NextConfig } from "next";
+
+const securityHeaders = [
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Batch33 image audit: default widths jumped 1200 -> 1920 (a 1440px
@@ -15,6 +31,14 @@ const nextConfig: NextConfig = {
       { protocol: "http", hostname: "localhost" },
     ],
   },
-  experimental: { optimizePackageImports: ["lucide-react", "@tanstack/react-query", "@tanstack/react-table", "@radix-ui/react-dialog"] },
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "@tanstack/react-query",
+      "@tanstack/react-table",
+      "@radix-ui/react-dialog",
+    ],
+  },
 };
+
 export default nextConfig;

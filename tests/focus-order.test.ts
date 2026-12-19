@@ -1,5 +1,4 @@
-import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -85,10 +84,21 @@ describe("focus order: already-correct surfaces stay pinned (batch 42)", () => {
   });
 
   it("no positive tabIndex anywhere in src", () => {
-    const out = execSync(
-      "grep -rnE 'tabIndex=\\{[1-9]' src --include='*.tsx' || true",
-      { cwd: root, encoding: "utf8" },
-    );
-    expect(out.trim()).toBe("");
+    const hits: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(full);
+        } else if (entry.name.endsWith(".tsx")) {
+          const text = readFileSync(full, "utf8");
+          if (/tabIndex=\{[1-9]/.test(text)) {
+            hits.push(path.relative(root, full));
+          }
+        }
+      }
+    };
+    walk(path.join(root, "src"));
+    expect(hits).toEqual([]);
   });
 });
